@@ -21,3 +21,12 @@ cat /output/entry.txt
 
 Result: `/output/entry.txt` contains exactly `Kickoff` — 7 characters.
 Deterministic across runs.
+
+## Revision — 30 Nov 2026 (thinking_revised fix)
+
+- `main.py` edited (not rewritten): added `validate_word()` which checks the
+  entry word against the competition gate (1–20 characters, not empty or
+  whitespace-only) before writing, failing with a clear message otherwise.
+  Output unchanged: exactly `Kickoff`, 7 characters, deterministic.
+- Test: `python3 main.py` run twice; `/output/entry.txt` identical both runs
+  (same md5), 7 characters, no trailing newline.
